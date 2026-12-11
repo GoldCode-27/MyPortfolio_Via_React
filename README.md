@@ -11,9 +11,8 @@ The backend follows a layered source layout:
 backend/
   schema.sql
   src/
-    app.js
     server.js
-    config/       # Environment and MySQL pool configuration
+    config/       # .env loading, validation, and MySQL pool
     middleware/   # Error and not-found handlers
     routes/       # HTTP API routes
     services/     # MySQL access, chat logic, and admin sessions
@@ -31,7 +30,7 @@ Firebase has been removed. Chat messages and visitor profiles are stored in MySQ
 
 1. Create a MySQL database and user (or use an existing local database).
 2. Copy `backend/.env.example` to `backend/.env` (PowerShell: `Copy-Item backend\.env.example backend\.env`).
-3. Set `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` in `backend/.env`. For the first startup only, set `ADMIN_PASSWORD` to a unique password with at least 12 characters and no more than 72 UTF-8 bytes; the backend hashes it with bcrypt before storing it in MySQL. Remove `ADMIN_PASSWORD` from the environment after the account has been initialized. The admin can change the password later in the dashboard. Keep `.env` private; it is ignored by Git.
+3. Set `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` in `backend/.env`. `ADMIN_PASSWORD` is optional: without it, the API still starts, but admin sign-in remains unavailable until an admin credential is initialized. If provided on first startup, use a unique password with at least 12 characters and no more than 72 UTF-8 bytes; the backend hashes it with bcrypt before storing it in MySQL. Remove it from the environment after initialization. Keep `.env` private; it is ignored by Git.
 4. Apply the schema with your MySQL client:
 
    ```powershell

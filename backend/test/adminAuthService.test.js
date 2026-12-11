@@ -85,3 +85,11 @@ test('rejects bootstrap passwords that exceed bcrypt byte limits', async () => {
     /72 UTF-8 bytes/,
   )
 })
+
+test('allows startup without an admin credential and rejects admin login', async () => {
+  const pool = createPool()
+  await initializeAdminCredentials(pool, '')
+
+  const auth = createAdminAuth({ pool, secureCookie: false })
+  assert.equal(await auth.login('any-password'), null)
+})

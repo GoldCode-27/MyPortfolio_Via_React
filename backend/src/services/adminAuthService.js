@@ -53,9 +53,7 @@ export async function initializeAdminCredentials(pool, bootstrapPassword) {
   )
   if (existing.length > 0) return
   if (!bootstrapPassword) {
-    throw new Error(
-      'No administrator password exists in MySQL. Set a unique ADMIN_PASSWORD in backend/.env once to bootstrap the admin account, then remove it from the environment.',
-    )
+    return
   }
   if (
     bootstrapPassword.length < 12 ||
@@ -89,9 +87,7 @@ export function createAdminAuth({ pool, secureCookie }) {
       'SELECT password_hash, password_salt FROM admin_credentials WHERE id = ?',
       [CREDENTIAL_ID],
     )
-    if (rows.length === 0) {
-      throw new Error('The administrator credential has not been initialized in MySQL.')
-    }
+    if (rows.length === 0) return false
 
     const { password_hash: storedHash, password_salt: storedSalt } = rows[0]
     if (storedHash.startsWith('$2')) {
