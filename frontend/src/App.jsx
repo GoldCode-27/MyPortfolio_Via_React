@@ -328,16 +328,16 @@ function App() {
                 >
                   <i className="fab fa-github" aria-hidden="true"></i>
                 </a>
-                <a className="social-twitter" href="#" aria-label="Twitter">
+                <a className="social-twitter" href="https://twitter.com/workneh_27" aria-label="Twitter">
                   <i className="fab fa-twitter" aria-hidden="true"></i>
                 </a>
-                <a className="social-instagram" href="#" aria-label="Instagram">
+                <a className="social-instagram" href="https://www.instagram.com/workneh_27/" aria-label="Instagram">
                   <i className="fab fa-instagram" aria-hidden="true"></i>
                 </a>
-                <a className="social-linkedin" href="#" aria-label="LinkedIn">
+                <a className="social-linkedin" href="https://www.linkedin.com/in/workneh-27/" aria-label="LinkedIn">
                   <i className="fab fa-linkedin" aria-hidden="true"></i>
                 </a>
-                <a className="social-telegram" href="#" aria-label="Telegram">
+                <a className="social-telegram" href="https://t.me/Golden_27_Man#" aria-label="Telegram">
                   <i className="fab fa-telegram" aria-hidden="true"></i>
                 </a>
                 <a
