@@ -8,12 +8,10 @@ export function loadConfig() {
   const env = process.env
   const port = Number(env.PORT || 4000)
   const mysqlPort = Number(env.MYSQL_PORT || 3306)
-  const smtpPort = Number(env.SMTP_PORT || 587)
   const appOrigin = env.APP_ORIGIN || 'http://localhost:5173'
   const isProduction = env.NODE_ENV === 'production'
-  const smtpHost = env.SMTP_HOST || ''
-  const smtpUser = env.SMTP_USER || ''
-  const smtpPassword = env.SMTP_PASSWORD || ''
+  const resendApiKey = env.RESEND_API_KEY || ''
+  const contactEmailFrom = env.CONTACT_EMAIL_FROM || ''
   const contactEmailTo = env.CONTACT_EMAIL_TO || '1.workinehwor@gmail.com'
 
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -22,10 +20,6 @@ export function loadConfig() {
   if (!Number.isInteger(mysqlPort) || mysqlPort < 1 || mysqlPort > 65535) {
     throw new Error('MYSQL_PORT must be an integer between 1 and 65535.')
   }
-  if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
-    throw new Error('SMTP_PORT must be an integer between 1 and 65535.')
-  }
-
   const missingSettings = []
   if (!env.MYSQL_DATABASE) missingSettings.push('MYSQL_DATABASE is required')
   if (!env.MYSQL_USER) missingSettings.push('MYSQL_USER is required')
@@ -49,9 +43,9 @@ export function loadConfig() {
     throw new Error('Production requires APP_ORIGIN to be configured with HTTPS.')
   }
 
-  const smtpConfigured = Boolean(smtpHost && smtpUser && smtpPassword)
-  if ([smtpHost, smtpUser, smtpPassword].some(Boolean) && !smtpConfigured) {
-    throw new Error('Configure SMTP_HOST, SMTP_USER, and SMTP_PASSWORD together.')
+  const emailConfigured = Boolean(resendApiKey && contactEmailFrom)
+  if ([resendApiKey, contactEmailFrom].some(Boolean) && !emailConfigured) {
+    throw new Error('Configure RESEND_API_KEY and CONTACT_EMAIL_FROM together.')
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmailTo)) {
     throw new Error('CONTACT_EMAIL_TO must be a valid email address.')
@@ -67,14 +61,10 @@ export function loadConfig() {
     bootstrapAdminPassword: env.ADMIN_PASSWORD || '',
     appOrigin: normalizedOrigin,
     isProduction,
-    smtpHost,
-    smtpPort,
-    smtpSecure: env.SMTP_SECURE === 'true' || smtpPort === 465,
-    smtpUser,
-    smtpPassword,
-    smtpConfigured,
+    resendApiKey,
+    emailConfigured,
     contactEmailTo,
-    contactEmailFrom: env.CONTACT_EMAIL_FROM || smtpUser,
+    contactEmailFrom,
   }
 }
 

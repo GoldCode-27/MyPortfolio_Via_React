@@ -325,7 +325,7 @@ export function createApiRouter({ pool, events, auth, config, chatService, email
         email: normalizedEmail,
         subject: normalizedSubject,
         message: normalizedMessage,
-        emailStatus: config.smtpConfigured ? 'pending' : 'not_configured',
+        emailStatus: config.emailConfigured ? 'pending' : 'not_configured',
         timestamp: Date.now(),
       })
       const delivery = await emailService.sendContactNotification(submission)

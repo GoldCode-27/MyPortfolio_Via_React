@@ -41,9 +41,9 @@ The API also checks the schema at startup and creates missing tables if the conf
 
 ## Contact form email notifications
 
-Contact submissions are stored in the MySQL `contact_submissions` table and are visible in the authenticated admin dashboard under **Website inquiries**. Email notifications are sent from the backend using SMTP; the default destination is `1.workinehwor@gmail.com` and can be changed with `CONTACT_EMAIL_TO`.
+Contact submissions are stored in the MySQL `contact_submissions` table and are visible in the authenticated admin dashboard under **Website inquiries**. The backend sends notifications through the Resend HTTPS API, so it does not require SMTP access; the default destination is `1.workinehwor@gmail.com` and can be changed with `CONTACT_EMAIL_TO`.
 
-To enable email, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, and optionally `CONTACT_EMAIL_FROM` in the private `backend/.env`. For Gmail, use `smtp.gmail.com`, port `587`, and a Google app password (not your account password). Do not commit or share SMTP credentials. If SMTP is not configured or delivery fails, the inquiry is still saved in MySQL and its email delivery status is shown in the admin dashboard.
+To enable email, create a Resend API key, verify a domain you own with Resend, and set `RESEND_API_KEY`, `CONTACT_EMAIL_FROM` (an address on that verified domain), and optionally `CONTACT_EMAIL_TO` in the backend environment. Keep the API key private and never put it in the frontend. If email is not configured or delivery fails, the inquiry is still saved in MySQL and its delivery status is shown in the admin dashboard.
 
 ## Install and run locally
 
