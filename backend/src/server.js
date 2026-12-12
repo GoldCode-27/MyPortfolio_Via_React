@@ -20,7 +20,11 @@ import { createDatabase, loadConfig } from './config/database.js'
 const FRONTEND_DIST = fileURLToPath(new URL('../../frontend/dist/', import.meta.url))
 
 function createApp({ pool, events, auth, config }) {
-  const app = express()
+  const app = express();
+
+  app.use('/health',(req, res)=>{
+    res.status(200).send('OK', { timestamp: new Date().toISOString() });
+  })
   app.disable('x-powered-by')
   if (config.isProduction) app.set('trust proxy', 1)
 
