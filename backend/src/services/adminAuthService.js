@@ -24,7 +24,8 @@ function readCookie(request, name) {
 }
 
 function cookieOptions(secure, maxAge = SESSION_DURATION_MS / 1000) {
-  return `Path=/api; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure ? '; Secure' : ''}`
+  const sameSite = secure ? 'None' : 'Strict'
+  return `Path=/api; HttpOnly; SameSite=${sameSite}; Max-Age=${maxAge}${secure ? '; Secure' : ''}`
 }
 
 async function derivePasswordHash(password, salt) {
