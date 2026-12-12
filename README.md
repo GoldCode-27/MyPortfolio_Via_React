@@ -60,6 +60,16 @@ In a second terminal:
 npm run dev:frontend
 ```
 
+You can also run the backend from its own folder:
+
+```powershell
+cd backend
+npm install
+npm run dev
+```
+
+For a Render backend Web Service, set **Root Directory** to `backend`, **Build Command** to `npm install`, and **Start Command** to `npm start`. Configure the backend environment variables in Render.
+
 The Vite development server proxies `/api` requests to Express at `http://localhost:4000`. The portfolio is available at `http://localhost:5173`, and the admin console at `/admin-portal`.
 
 ## Build and production
