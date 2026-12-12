@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { apiRequest } from '../api.js'
+import { apiRequest, apiUrl } from '../api.js'
 
 function getStoredValue(key) {
   try {
@@ -80,7 +80,8 @@ export default function Chat() {
 
     void loadMessages()
     const eventSource = new EventSource(
-      `/api/chat/${encodeURIComponent(sessionId)}/events`,
+      apiUrl(`/chat/${encodeURIComponent(sessionId)}/events`),
+      { withCredentials: true },
     )
     eventSource.addEventListener('ready', () => void loadMessages())
     eventSource.addEventListener('chat-message', (event) => {

@@ -24,6 +24,23 @@ function createApp({ pool, events, auth, config }) {
   app.disable('x-powered-by')
   if (config.isProduction) app.set('trust proxy', 1)
 
+  app.use('/api', (request, response, next) => {
+    const origin = request.get('origin')
+    if (origin === config.appOrigin) {
+      response.setHeader('Access-Control-Allow-Origin', origin)
+      response.setHeader('Access-Control-Allow-Credentials', 'true')
+      response.setHeader('Vary', 'Origin')
+    }
+
+    if (request.method === 'OPTIONS') {
+      if (origin !== config.appOrigin) return response.sendStatus(403)
+      response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS')
+      response.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+      return response.sendStatus(204)
+    }
+    return next()
+  })
+
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -33,7 +50,7 @@ function createApp({ pool, events, auth, config }) {
           styleSrc: ["'self'", "'unsafe-inline'", 'https://cdnjs.cloudflare.com'],
           fontSrc: ["'self'", 'https://cdnjs.cloudflare.com', 'data:'],
           imgSrc: ["'self'", 'data:', 'https:'],
-          connectSrc: ["'self'"],
+          connectSrc: ["'self'", config.appOrigin],
           objectSrc: ["'none'"],
           baseUri: ["'self'"],
           frameAncestors: ["'none'"],

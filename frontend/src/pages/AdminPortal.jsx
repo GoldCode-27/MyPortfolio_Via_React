@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { apiRequest } from '../api.js'
+import { apiRequest, apiUrl } from '../api.js'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 
 
@@ -174,7 +174,9 @@ export default function AdminPortal() {
 
     void loadConversations()
     void loadContactSubmissions()
-    const eventSource = new EventSource('/api/admin/events')
+    const eventSource = new EventSource(apiUrl('/admin/events'), {
+      withCredentials: true,
+    })
     eventSource.addEventListener('ready', () => {
       void loadConversations()
       void loadContactSubmissions()

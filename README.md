@@ -72,6 +72,8 @@ For a Render backend Web Service, set **Root Directory** to `backend`, **Build C
 
 The Vite development server proxies `/api` requests to Express at `http://localhost:4000`. The portfolio is available at `http://localhost:5173`, and the admin console at `/admin-portal`.
 
+For a separately deployed frontend and backend, set `VITE_API_BASE_URL` to the backend origin in `frontend/.env` for local builds and in the Render frontend service's environment settings for deployments. Set the backend's `APP_ORIGIN` to the frontend's exact HTTPS origin so credentialed API and event-stream requests are allowed. `VITE_*` values are public and must not contain secrets.
+
 ## Build and production
 
 ```sh
